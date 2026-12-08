@@ -9,7 +9,8 @@ on:
 jobs:
   test:
     name: Run Unit & E2E Tests
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is 26.04, which Playwright 1.59 cannot install on.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       
