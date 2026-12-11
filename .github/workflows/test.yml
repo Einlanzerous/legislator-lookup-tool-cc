@@ -9,7 +9,9 @@ on:
 jobs:
   test:
     name: Run Unit & E2E Tests
-    runs-on: self-hosted
+    # Pinned: ubuntu-latest is 26.04, which Playwright 1.59 cannot install on.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       
@@ -25,7 +27,7 @@ jobs:
         run: npm run test:unit -- --run
         
       - name: Install Playwright Browsers
-        run: npx playwright install
+        run: npx playwright install chromium firefox
         
       - name: Run Playwright Tests
         run: npm run test:e2e
